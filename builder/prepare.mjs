@@ -33,6 +33,7 @@ fs.rmSync('app', { recursive: true, force: true }); fs.mkdirSync('app/www', { re
 fs.cpSync(www, 'app/www', { recursive: true });
 
 // 2b. put your privacy policy link into the game (replaces the placeholder link)
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 // 2b. privacy policy link
 if (app.privacyUrl) {
   for (const f of walk('app/www').filter((f) => /\.(js|html)$/.test(f))) {
