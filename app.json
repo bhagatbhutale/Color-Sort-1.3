@@ -4,6 +4,9 @@
   "versionCode": 1,
   "versionName": "1.0.0",
   "backgroundColor": "#0E1330",
-  "privacyUrl": "",
+  "privacyUrl": "https://blockpuzzle-wine.vercel.app/",
+  "playStoreUrl":"https://play.google.com/store/apps/details?id=com.aistudio.arrowflow.pzkq",
+  "shareUrl":"https://play.google.com/store/apps/details?id=com.aistudio.arrowflow.pzkq",",
+  "shareText": "Play Color Sort Puzzle with me!",
   "configUrl": ""
 }
