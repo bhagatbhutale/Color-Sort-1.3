@@ -33,11 +33,28 @@ fs.rmSync('app', { recursive: true, force: true }); fs.mkdirSync('app/www', { re
 fs.cpSync(www, 'app/www', { recursive: true });
 
 // 2b. put your privacy policy link into the game (replaces the placeholder link)
-if (app.privacyUrl) {
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+const replacements = [
+  ['https://example.github.io/privacy.html', app.privacyUrl],
+  ['https://play.google.com/store/apps/details?id=com.example.colorsort', app.playStoreUrl],
+  ['https://example.github.io/share-app.html', app.shareUrl || app.playStoreUrl],
+  ['Try Color Sort Puzzle! Sort colors and challenge your brain:', app.shareText],
+].filter(([, val]) => Boolean(val));
+
+if (replacements.length) {
+  const walk = (d) =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]
+    );
   for (const f of walk('app/www').filter((f) => /\.(js|html)$/.test(f))) {
-    const s = fs.readFileSync(f, 'utf8');
-    if (s.includes('https://example.github.io/privacy.html')) fs.writeFileSync(f, s.split('https://example.github.io/privacy.html').join(app.privacyUrl));
+    let s = fs.readFileSync(f, 'utf8');
+    let changed = false;
+    for (const [placeholder, value] of replacements) {
+      if (s.includes(placeholder)) {
+        s = s.split(placeholder).join(value);
+        changed = true;
+      }
+    }
+    if (changed) fs.writeFileSync(f, s);
   }
 }
 
