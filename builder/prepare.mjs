@@ -46,7 +46,7 @@ if (app.privacyUrl) {
 if (app.playStoreUrl) {
   for (const f of walk('app/www').filter((f) => /\.(js|html)$/.test(f))) {
     const s = fs.readFileSync(f, 'utf8');
-    if (s.includes('https://play.google.com/store/apps/details?id=com.aistudio.arrowflow.pzkq')) fs.writeFileSync(f, s.split('https://play.google.com/store/apps/details?id=com.example.colorsort').join(app.playStoreUrl));
+    if (s.includes('https://play.google.com/store/apps/details?id=com.aistudio.arrowflow.pzkq')) fs.writeFileSync(f, s.split('https://play.google.com/store/apps/details?id=com.aistudio.arrowflow.pzkq').join(app.playStoreUrl));
   }
 }
 
